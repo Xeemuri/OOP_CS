@@ -104,6 +104,14 @@ namespace OOP
         {
             return ((left.X == right.X) && (left.Y == right.Y));
         }
+        public static bool operator >(Point left, Point right)
+        {
+            return ((left.X > right.X) && (left.Y > right.Y));
+        }
+        public static bool operator <(Point left, Point right)
+        {
+            return ((left.X < right.X) && (left.Y < right.Y));
+        }
         public static bool operator !=(Point left, Point right)
         {
             return !(left == right);
@@ -116,7 +124,7 @@ namespace OOP
         }
         public double Distance(Point left, Point right)
         {
-            return Math.Sqrt(Math.Pow(Convert.ToDouble(left.X - right.X), 2) + Math.Pow(Convert.ToDouble(left.Y - right.Y), 2));
+            return Math.Sqrt(Math.Pow((left.X - right.X), 2) + Math.Pow((left.Y - right.Y), 2));
         }
     }
 }
