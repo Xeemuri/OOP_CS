@@ -47,6 +47,61 @@ namespace Fraction
             this.Denominator = denominator;
             Console.WriteLine($"Constructor:{this.GetHashCode()}");
         }
+        public Fraction(Fraction other)
+        {
+            this.Integer = other.Integer;
+            this.Numerator = other.Numerator;
+            this.Denominator = other.Denominator;
+
+        }
+
+        public static Fraction operator *(Fraction l, Fraction r)
+        {
+            Fraction left = new Fraction(l);
+            Fraction right= new Fraction(r);
+            left.ToImproper();
+            right.ToImproper();
+            return new
+                Fraction(left.Numerator * right.Numerator, left.Denominator * right.Denominator).Reduce().ToProper();
+        }
+        public static Fraction operator/ (Fraction l, Fraction r)
+        {
+            return l * r.Inverted();
+        }
+        Fraction Reduce()
+        {
+            int more = Numerator, less = Denominator;
+            int rest;
+            do
+            {
+                rest = more % less;
+                more = less;
+                less = rest;
+            } while (rest != 0);
+            int GCD = more;
+            Numerator /= GCD;
+            Denominator /= GCD;
+            return this;
+        }
+        Fraction Inverted()
+        {
+            Fraction inverted = new Fraction(this);
+            inverted.ToImproper();
+            (inverted.Numerator, inverted.Denominator) = (inverted.Denominator, inverted.Numerator);
+            return inverted;
+        }
+        Fraction ToImproper()
+        {
+            Numerator += Integer * Denominator;
+            Integer = 0;
+            return this;
+        }
+        Fraction ToProper()
+        {
+            Integer += Numerator / Denominator;
+            Numerator %= Denominator;
+            return this;
+        }
         public void Print()
         {
             if (Integer != 0) Console.Write(Integer);
