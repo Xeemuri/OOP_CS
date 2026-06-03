@@ -54,6 +54,10 @@ namespace Fraction
             this.Denominator = other.Denominator;
 
         }
+        ~Fraction()
+        {
+            Console.WriteLine($"Destructor:{this.GetHashCode()}");
+        }
 
         public static Fraction operator *(Fraction l, Fraction r)
         {
@@ -82,6 +86,26 @@ namespace Fraction
             Numerator /= GCD;
             Denominator /= GCD;
             return this;
+        }
+
+        public static Fraction operator ++(Fraction fraction)
+        {
+            fraction.Integer++;
+            return fraction;
+        }
+
+        // Comparison operators:
+        public static bool operator ==(Fraction l, Fraction r)
+        {
+           Fraction left = new Fraction(l);
+            Fraction right = new Fraction(r);
+            left.ToImproper();
+            right.ToImproper();
+            return left.Numerator * right.Denominator == right.Numerator * left.Denominator;
+        }
+        public static bool operator !=(Fraction l, Fraction r)
+        {
+            return !(l == r);
         }
         Fraction Inverted()
         {

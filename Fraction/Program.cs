@@ -31,6 +31,10 @@ namespace Fraction
             A *= B;
             A.Print();
             B.Print();
+            for( Fraction i = new Fraction(1, 2); i.Integer < 10; ++i.Integer)
+            {
+                i.Print();
+            }
         }
     }
 }
